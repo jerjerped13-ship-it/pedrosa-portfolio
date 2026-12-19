@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noy Pedrosa — Remote Social Media Manager & Content Creator</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              950: '#071330',
+              900: '#0B1D48',
+              800: '#112A68',
+              700: '#1A3E91',
+              600: '#2552B8',
+            },
+            terracotta: {
+              DEFAULT: '#E86A42',
+              light: '#F18460',
+              dark: '#C9522C',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Deep royal blue fluted-glass abstract background matching the Canva portfolio */
+    body {
+      background-color: #071330;
+      color: #F4F7FF;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .fluted-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(37, 82, 184, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 40%, rgba(26, 62, 145, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 30% 75%, rgba(37, 82, 184, 0.4) 0%, transparent 50%),
+        linear-gradient(165deg, #071330 0%, #0E2356 35%, #16337A 65%, #09173B 100%);
+    }
+
+    .fluted-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.08) 2px,
+        rgba(7, 19, 48, 0.14) 8px,
+        rgba(37, 82, 184, 0.06) 18px,
+        rgba(255, 255, 255, 0.02) 26px
+      );
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
+    /* Dark blue glassmorphic cards with crisp subtle borders */
+    .glass-card {
+      background: rgba(10, 26, 66, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(165, 200, 255, 0.24);
+      box-shadow: 0 18px 40px -15px rgba(3, 9, 25, 0.65);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 106, 66, 0.65);
+      box-shadow: 0 22px 44px -14px rgba(3, 9, 25, 0.8), 0 0 0 1px rgba(232, 106, 66, 0.2);
+    }
+
+    /* Editorial pill outline matching the Services cards in the uploaded portfolio */
+    .service-pill {
+      background: rgba(12, 32, 82, 0.72);
+      border: 1.5px solid rgba(205, 224, 255, 0.55);
+      transition: all 0.28s ease;
+    }
+    .service-pill:hover {
+      background: rgba(26, 62, 145, 0.75);
+      border-color: #E86A42;
+      transform: translateY(-3px);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #071330; }
+    ::-webkit-scrollbar-thumb { background: #1E4299; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E86A42; }
+
+    /* Active nav link underline */
+    .nav-link {
+      position: relative;
+      letter-spacing: 0.12em;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background-color: #E86A42;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #F4F7FF;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- Fluted Royal Blue Background Layer -->
+  <div class="fluted-bg" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       FIXED / STICKY TOP NAVIGATION BAR
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-white/10 bg-[#071330]/75 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Mark -->
+        <a href="#hero" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-full bg-terracotta/20 border border-terracotta/60 flex items-center justify-center font-serif font-bold text-terracotta text-sm group-hover:bg-terracotta group-hover:text-white transition">
+            NP
+          </span>
+          <span class="font-serif font-semibold text-base sm:text-lg tracking-wide text-white hidden sm:inline">
+            Noy Pedrosa
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs font-semibold text-blue-100/85">
+          <a href="#about" class="nav-link hover:text-white transition py-1">ABOUT</a>
+          <a href="#services" class="nav-link hover:text-white transition py-1">SERVICES</a>
+          <a href="#work-with-me" class="nav-link hover:text-white transition py-1">WORK WITH ME</a>
+          <a href="#case-studies" class="nav-link hover:text-white transition py-1">CASE STUDIES</a>
+          <a href="#contact" class="nav-link hover:text-white transition py-1">CONTACT</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openModal('inquiryModal')" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-light text-white text-xs font-semibold tracking-wider uppercase transition shadow-lg shadow-terracotta/25">
+            Inquire Now
+          </button>
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="menuIconOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+              <path id="menuIconClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#071330]/95 backdrop-blur-lg">
+      <div class="px-6 py-4 flex flex-col gap-3 text-xs font-semibold tracking-widest text-blue-100">
+        <a href="#about" class="py-2.5 border-b border-white/10 hover:text-terracotta transition">ABOUT</a>
+        <a href="#services" class="py-2.5 border-b border-white/10 hover:text-terracotta transition">SERVICES</a>
+        <a href="#work-with-me" class="py-2.5 border-b border-white/10 hover:text-terracotta transition">WORK WITH ME</a>
+        <a href="#case-studies" class="py-2.5 border-b border-white/10 hover:text-terracotta transition">CASE STUDIES</a>
+        <a href="#contact" class="py-2.5 hover:text-terracotta transition">CONTACT</a>
+        <button onclick="openModal('inquiryModal')" class="mt-2 w-full py-3 rounded-full bg-terracotta text-white font-semibold uppercase tracking-wider">
+          Inquire Now
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-16 md:pt-20">
+
+    <!-- =========================================================
+         1. HERO SECTION
+         ========================================================= -->
+    <section id="hero" class="relative min-h-[88vh] flex items-center py-14 sm:py-20 lg:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Editorial Headline & CTAs -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] sm:text-xs font-medium tracking-wider uppercase text-blue-100 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+              Quezon City, Philippines • Available Worldwide
+            </div>
+
+            <h1 class="font-serif font-bold text-terracotta text-4xl sm:text-5xl md:text-6xl xl:text-[64px] leading-[1.08] tracking-tight drop-shadow-sm">
+              Turning Quiet Social Pages Into Steady Client Inquiries.
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-blue-50/90 font-normal max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Remote Social Media Management &bull; Content Strategy &amp; Content Planning
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#services" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-light text-white font-semibold text-sm tracking-wide transition shadow-xl shadow-terracotta/30 flex items-center justify-center gap-2">
+                View Services
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <button onclick="openModal('scheduleModal')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/35 text-white font-semibold text-sm tracking-wide transition backdrop-blur-sm">
+                Book a Discovery Call
+              </button>
+            </div>
+
+            <!-- Subtle trust metrics -->
+            <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 sm:gap-10 border-t border-white/15 max-w-xl mx-auto lg:mx-0">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-white">Millions+</p>
+                <p class="text-xs text-blue-200/80 uppercase tracking-wider mt-0.5">Video Views Reached</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-white">5 Core</p>
+                <p class="text-xs text-blue-200/80 uppercase tracking-wider mt-0.5">Growth Services</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-white">100%</p>
+                <p class="text-xs text-blue-200/80 uppercase tracking-wider mt-0.5">Remote &amp; Structured</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Framed Portrait Placeholder for Noy Pedrosa -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[360px] sm:max-w-[400px]">
+              <!-- Ambient glow -->
+              <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-terracotta/30 via-blue-400/20 to-white/10 blur-2xl opacity-80"></div>
+
+              <!-- Portrait Card -->
+              <div class="relative rounded-[2rem] overflow-hidden border border-white/25 bg-gradient-to-b from-royal-700/60 to-royal-950/90 shadow-2xl">
+                <img
+                  src="https://placehold.co/600x740/112A68/F4F7FF?text=Noy+Pedrosa+%0APortrait"
+                  alt="Noy Pedrosa — Remote Social Media Manager & Video Content Creator"
+                  class="w-full h-[400px] sm:h-[460px] object-cover object-top"
+                  onerror="this.src='https://placehold.co/600x740/0B1D48/E86A42?text=Noy+Pedrosa'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#071330] via-transparent to-transparent"></div>
+
+                <!-- Floating Badge -->
+                <div class="absolute bottom-5 left-5 right-5 glass-card rounded-2xl px-4 py-3 flex items-center gap-3 border-white/30">
+                  <div class="w-10 h-10 rounded-xl bg-terracotta flex items-center justify-center shrink-0 text-white shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-white tracking-wide">Remote SMM &amp; Content Creator</p>
+                    <p class="text-[11px] text-blue-200/85">Intentional Storytelling • Clean Visuals</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. ABOUT SECTION (#about)
+         ========================================================= -->
+    <section id="about" class="py-20 sm:py-24 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 lg:p-16 reveal">
+          <div class="grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left: Circular Portrait Frame -->
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative p-2.5 rounded-full bg-gradient-to-tr from-terracotta via-terracotta-light to-blue-400/50 shadow-2xl shadow-terracotta/20">
+                <div class="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border-4 border-[#071330] bg-royal-800">
+                  <img
+                    src="https://placehold.co/500x500/0E2356/F4F7FF?text=Noy+Pedrosa"
+                    alt="Noy Pedrosa circular portrait"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.src='https://placehold.co/500x500/0B1D48/E86A42?text=NP'"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Heading & Bio -->
+            <div class="md:col-span-7 text-center md:text-left space-y-5">
+              <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-blue-200/80">
+                About Me
+              </span>
+              <h2 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl lg:text-5xl">
+                I’m Noy Pedrosa
+              </h2>
+              <p class="text-sm sm:text-base lg:text-lg text-blue-50/90 leading-relaxed">
+                A remote Social Media Manager and video content creator helping brands grow through intentional storytelling, clean visuals, and consistent execution. With hands-on experience managing social pages and creating short-form and long-form videos that have reached millions of views, I turn raw ideas into structured, audience-focused content that builds genuine connection and steady brand presence.
+              </p>
+              <div class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-blue-100">Short-Form Video</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-blue-100">Content Strategy</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-blue-100">Copywriting &amp; Hooks</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-blue-100">Page Management</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. WHY SOCIAL MEDIA MANAGEMENT IS IMPORTANT
+         ========================================================= -->
+    <section class="py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-12">
+          <h2 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl lg:text-5xl leading-tight">
+            Why Social Media Management is Important?
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Item 1 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-9 h-9 rounded-xl bg-terracotta/20 border border-terracotta/40 text-terracotta flex items-center justify-center shrink-0 font-serif font-bold">1</span>
+            <p class="text-base sm:text-lg font-medium text-white pt-0.5">Makes your life Easier</p>
+          </div>
+          <!-- Item 2 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-9 h-9 rounded-xl bg-terracotta/20 border border-terracotta/40 text-terracotta flex items-center justify-center shrink-0 font-serif font-bold">2</span>
+            <p class="text-base sm:text-lg font-medium text-white pt-0.5">Makes your brand as good as your business</p>
+          </div>
+          <!-- Item 3 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-9 h-9 rounded-xl bg-terracotta/20 border border-terracotta/40 text-terracotta flex items-center justify-center shrink-0 font-serif font-bold">3</span>
+            <p class="text-base sm:text-lg font-medium text-white pt-0.5">Makes your entire month of content</p>
+          </div>
+          <!-- Item 4 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex items-start gap-4 sm:col-span-1 lg:col-start-1">
+            <span class="w-9 h-9 rounded-xl bg-terracotta/20 border border-terracotta/40 text-terracotta flex items-center justify-center shrink-0 font-serif font-bold">4</span>
+            <p class="text-base sm:text-lg font-medium text-white pt-0.5">Makes your post on purpose</p>
+          </div>
+          <!-- Item 5 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex items-start gap-4 sm:col-span-2 lg:col-span-2">
+            <span class="w-9 h-9 rounded-xl bg-terracotta/20 border border-terracotta/40 text-terracotta flex items-center justify-center shrink-0 font-serif font-bold">5</span>
+            <p class="text-base sm:text-lg font-medium text-white pt-0.5">Makes you more confident to actually show up online</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SERVICES OVERVIEW (#services)
+         ========================================================= -->
+    <section id="services" class="py-16 sm:py-24 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-12 space-y-3">
+          <h2 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl lg:text-5xl">
+            Services that I offer
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100/80">
+            Click any service below to explore deliverables, pricing, and real work samples.
+          </p>
+        </div>
+
+        <!-- 5 Interactive Pill Cards matching uploaded Canva layout -->
+        <div class="grid md:grid-cols-2 gap-4 sm:gap-6">
+          <a href="#service-audit" class="service-pill rounded-2xl p-6 sm:p-7 block group">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-serif font-bold text-terracotta text-xl sm:text-2xl group-hover:text-terracotta-light transition">
+                  Social Media Audit
+                </h3>
+                <p class="text-sm text-blue-50/90 mt-1.5 leading-relaxed">
+                  Best for businesses that aren't getting the results they expected
+                </p>
+              </div>
+              <span class="text-blue-200/70 group-hover:text-terracotta group-hover:translate-x-1 transition shrink-0 mt-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="#service-creation" class="service-pill rounded-2xl p-6 sm:p-7 block group">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-serif font-bold text-terracotta text-xl sm:text-2xl group-hover:text-terracotta-light transition">
+                  Social Media Content Creation
+                </h3>
+                <p class="text-sm text-blue-50/90 mt-1.5 leading-relaxed">
+                  Business that have strategy but need help creating content
+                </p>
+              </div>
+              <span class="text-blue-200/70 group-hover:text-terracotta group-hover:translate-x-1 transition shrink-0 mt-1">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Center highlight card on desktop -->
+          <a href="#service-management" class="service-pill rounded-2xl p-6 sm:p-7 block group md:col-span-2 md:max-w-xl md:mx-auto w-full">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-serif font-bold text-terracotta text-xl sm:text-2xl group-hover:text-terracotta-light transition">
+                  Social Media Management
+                </h3>
+                <p class="text-sm text-blue-50/90 mt-1.5 leading-relaxed">
+                  Business owners who want a more consistent and organised social media presence
+                </p>
+              </div>
+              <span class="text-blue-200/70 group-hover:text-terracotta group-hover:translate-x-1 transition shrink-0 mt-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="#service-writing" class="service-pill rounded-2xl p-6 sm:p-7 block group">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-serif font-bold text-terracotta text-xl sm:text-2xl group-hover:text-terracotta-light transition">
+                  Content Writing &amp; Scripting
+                </h3>
+                <p class="text-sm text-blue-50/90 mt-1.5 leading-relaxed">
+                  Creators and businesses that know what they want to say but struggle to put into words
+                </p>
+              </div>
+              <span class="text-blue-200/70 group-hover:text-terracotta group-hover:translate-x-1 transition shrink-0 mt-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="#service-strategy" class="service-pill rounded-2xl p-6 sm:p-7 block group">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-serif font-bold text-terracotta text-xl sm:text-2xl group-hover:text-terracotta-light transition">
+                  Content Strategy &amp; Planning
+                </h3>
+                <p class="text-sm text-blue-50/90 mt-1.5 leading-relaxed">
+                  Business owners who post randomly and need a clear content direction
+                </p>
+              </div>
+              <span class="text-blue-200/70 group-hover:text-terracotta group-hover:translate-x-1 transition shrink-0 mt-1">&rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. DETAILED SERVICE BREAKDOWNS & CASE STUDIES (#case-studies)
+         ========================================================= -->
+    <section id="case-studies" class="py-16 sm:py-24 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+        <!-- Section Header + Quick Jump Tabs -->
+        <div class="text-center space-y-6 reveal">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-blue-200/80">
+            Deliverables &amp; Portfolio Samples
+          </span>
+          <h2 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl lg:text-5xl">
+            Service Breakdowns &amp; Case Studies
+          </h2>
+          <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+            <a href="#service-audit" class="px-4 py-2 rounded-full bg-white/10 hover:bg-terracotta border border-white/20 text-xs font-semibold transition">01 Audit</a>
+            <a href="#service-strategy" class="px-4 py-2 rounded-full bg-white/10 hover:bg-terracotta border border-white/20 text-xs font-semibold transition">02 Strategy &amp; Planning</a>
+            <a href="#service-creation" class="px-4 py-2 rounded-full bg-white/10 hover:bg-terracotta border border-white/20 text-xs font-semibold transition">03 Content Creation</a>
+            <a href="#service-writing" class="px-4 py-2 rounded-full bg-white/10 hover:bg-terracotta border border-white/20 text-xs font-semibold transition">04 Writing &amp; Scripting</a>
+            <a href="#service-management" class="px-4 py-2 rounded-full bg-white/10 hover:bg-terracotta border border-white/20 text-xs font-semibold transition">05 Management</a>
+          </div>
+        </div>
+
+        <!-- -------------------------------------------------
+             5.1 SOCIAL MEDIA AUDIT
+             ------------------------------------------------- -->
+        <article id="service-audit" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-10 lg:p-12 reveal">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-200/80 font-semibold">
+                <span>Service 01</span>
+                <span class="w-8 h-[1px] bg-terracotta"></span>
+              </div>
+              <h3 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl">Social Media Audit</h3>
+              <div class="inline-flex items-baseline gap-2 px-4 py-1.5 rounded-xl bg-terracotta/15 border border-terracotta/40">
+                <span class="font-serif font-bold text-2xl sm:text-3xl text-terracotta-light">₱X,XXX</span>
+                <span class="text-xs text-blue-200/80">one-time audit</span>
+              </div>
+              <p class="text-blue-50/90 text-sm sm:text-base font-medium">
+                Best for businesses that aren't getting the results they expected.
+              </p>
+              <ol class="space-y-2.5 text-sm text-blue-100/90 pt-1">
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">1.</span> Profile and Bio Audit</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">2.</span> Content performance Analysis</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">3.</span> Content and positioning gaps</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">4.</span> Competitors Observation</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">5.</span> Actionable Recommendations</li>
+              </ol>
+            </div>
+
+            <!-- Interactive Before & After Showcase -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h4 class="font-serif text-lg sm:text-xl text-white">Before &amp; After Profile Optimization</h4>
+                <span class="text-[11px] text-blue-200/80 uppercase tracking-wider">Click any card to inspect</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <!-- Case 1: Bakery / Cheesecake -->
+                <div onclick="openLightbox('audit-bakery')" class="cursor-pointer rounded-2xl bg-[#071330]/80 border border-white/15 hover:border-terracotta/70 p-4 transition group">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Case 1: Cheesecake Bakery</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-blue-100">Inspect</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 text-center">
+                    <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
+                      <div class="text-[10px] font-bold uppercase text-red-300 mb-1.5">Before</div>
+                      <div class="h-24 rounded-lg bg-gradient-to-b from-slate-800 to-slate-900 flex items-center justify-center text-[10px] text-slate-300 px-1">
+                        Unclear bio, no SEO name field, mixed grid
+                      </div>
+                    </div>
+                    <div class="rounded-xl bg-terracotta/10 border border-terracotta/30 p-2.5">
+                      <div class="text-[10px] font-bold uppercase text-emerald-300 mb-1.5">After</div>
+                      <div class="h-24 rounded-lg bg-gradient-to-b from-amber-900/60 to-royal-900 flex items-center justify-center text-[10px] text-amber-100 px-1 font-medium">
+                        Cohesive warm grid + 4-Line Bio Framework
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Case 2: Fitness Coach -->
+                <div onclick="openLightbox('audit-fitness')" class="cursor-pointer rounded-2xl bg-[#071330]/80 border border-white/15 hover:border-terracotta/70 p-4 transition group">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Case 2: Basketball Coach</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-blue-100">Inspect</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 text-center">
+                    <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
+                      <div class="text-[10px] font-bold uppercase text-red-300 mb-1.5">Before</div>
+                      <div class="h-24 rounded-lg bg-gradient-to-b from-slate-800 to-slate-900 flex items-center justify-center text-[10px] text-slate-300 px-1">
+                        Missing authority proof &amp; weak CTA
+                      </div>
+                    </div>
+                    <div class="rounded-xl bg-terracotta/10 border border-terracotta/30 p-2.5">
+                      <div class="text-[10px] font-bold uppercase text-emerald-300 mb-1.5">After</div>
+                      <div class="h-24 rounded-lg bg-gradient-to-b from-blue-800/70 to-royal-900 flex items-center justify-center text-[10px] text-blue-50 px-1 font-medium">
+                        SEO Username + Clear DM Keyword CTA
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4-Line Bio Framework Summary Strip -->
+              <div class="rounded-2xl bg-royal-900/70 border border-white/15 p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div><span class="text-terracotta font-bold block">Line 1</span>Core Value Statement</div>
+                <div><span class="text-terracotta font-bold block">Line 2</span>Method / Unique Approach</div>
+                <div><span class="text-terracotta font-bold block">Line 3</span>Authority &amp; Proof</div>
+                <div><span class="text-terracotta font-bold block">Line 4</span>Call to Action</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- -------------------------------------------------
+             5.2 CONTENT STRATEGY & PLANNING
+             ------------------------------------------------- -->
+        <article id="service-strategy" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-10 lg:p-12 reveal">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-200/80 font-semibold">
+                <span>Service 02</span>
+                <span class="w-8 h-[1px] bg-terracotta"></span>
+              </div>
+              <h3 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl">Content Strategy &amp; Planning</h3>
+              <div class="inline-flex items-baseline gap-2 px-4 py-1.5 rounded-xl bg-terracotta/15 border border-terracotta/40">
+                <span class="font-serif font-bold text-2xl sm:text-3xl text-terracotta-light">₱X,XXX</span>
+                <span class="text-xs text-blue-200/80">per month/plan</span>
+              </div>
+              <p class="text-blue-50/90 text-sm sm:text-base font-medium">
+                Business owners who post randomly and need a clear content direction.
+              </p>
+              <ol class="space-y-2.5 text-sm text-blue-100/90 pt-1">
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">1.</span> Content Pillars</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">2.</span> Topic and Idea Research</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">3.</span> Monthly Content Calendar</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">4.</span> Hooks and Content Angles</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">5.</span> Content Mix for Reach, Trust and Conversions</li>
+              </ol>
+            </div>
+
+            <!-- 4 Interactive Mini-Table Previews -->
+            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+              <div onclick="openLightbox('strategy-topics')" class="cursor-pointer rounded-2xl bg-[#071330]/85 border border-white/15 hover:border-terracotta/70 p-4 transition">
+                <h4 class="font-serif text-terracotta font-bold text-base mb-2">Sample of 20 Topics &amp; Ideas</h4>
+                <div class="text-[11px] bg-white rounded-lg p-2.5 text-slate-800 space-y-1.5">
+                  <div class="font-bold border-b pb-1 text-royal-900">Content Bank Sheet</div>
+                  <div class="flex justify-between"><span>01. Behind the crust</span><span class="text-terracotta font-semibold">Trust</span></div>
+                  <div class="flex justify-between"><span>02. 3 flavor mistakes</span><span class="text-blue-700 font-semibold">Reach</span></div>
+                  <div class="flex justify-between"><span>03. How to pre-order</span><span class="text-emerald-700 font-semibold">Sales</span></div>
+                </div>
+                <p class="text-[11px] text-blue-200/80 mt-2">Click to view full sample &rarr;</p>
+              </div>
+
+              <div onclick="openLightbox('strategy-calendar')" class="cursor-pointer rounded-2xl bg-[#071330]/85 border border-white/15 hover:border-terracotta/70 p-4 transition">
+                <h4 class="font-serif text-terracotta font-bold text-base mb-2">Sample of Content Calendar</h4>
+                <div class="text-[11px] bg-white rounded-lg p-2.5 text-slate-800 space-y-1.5">
+                  <div class="font-bold border-b pb-1 text-royal-900">Monthly Schedule</div>
+                  <div class="flex justify-between"><span>Mon • Reel</span><span class="bg-amber-100 px-1.5 rounded text-amber-800">Hook Test</span></div>
+                  <div class="flex justify-between"><span>Wed • Carousel</span><span class="bg-blue-100 px-1.5 rounded text-blue-800">Education</span></div>
+                  <div class="flex justify-between"><span>Fri • Story CTA</span><span class="bg-emerald-100 px-1.5 rounded text-emerald-800">Orders</span></div>
+                </div>
+                <p class="text-[11px] text-blue-200/80 mt-2">Click to view full sample &rarr;</p>
+              </div>
+
+              <div onclick="openLightbox('strategy-hooks')" class="cursor-pointer rounded-2xl bg-[#071330]/85 border border-white/15 hover:border-terracotta/70 p-4 transition">
+                <h4 class="font-serif text-terracotta font-bold text-base mb-2">Sample of Hooks</h4>
+                <div class="text-[11px] bg-white rounded-lg p-2.5 text-slate-800 space-y-1.5">
+                  <div class="font-bold border-b pb-1 text-royal-900">High-Converting Angles</div>
+                  <p class="truncate">“Caramelized crust on the outside, velvety inside...”</p>
+                  <p class="truncate">“Weekend bake slots are officially open — order now”</p>
+                </div>
+                <p class="text-[11px] text-blue-200/80 mt-2">Click to view full sample &rarr;</p>
+              </div>
+
+              <div onclick="openLightbox('strategy-guide')" class="cursor-pointer rounded-2xl bg-[#071330]/85 border border-white/15 hover:border-terracotta/70 p-4 transition">
+                <h4 class="font-serif text-terracotta font-bold text-base mb-2">Client Shooting Guide</h4>
+                <div class="text-[11px] bg-white rounded-lg p-2.5 text-slate-800 space-y-1.5">
+                  <div class="font-bold border-b pb-1 text-royal-900">Remote Shoot Sheet</div>
+                  <div class="flex justify-between"><span>Shot 1: High 45°</span><span>5 sec clip</span></div>
+                  <div class="flex justify-between"><span>Shot 2: Low-angle slice</span><span>3 sec clip</span></div>
+                  <div class="flex justify-between"><span>Shot 3: Top-down box</span><span>4 sec clip</span></div>
+                </div>
+                <p class="text-[11px] text-blue-200/80 mt-2">Click to view full sample &rarr;</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- -------------------------------------------------
+             5.3 SOCIAL MEDIA CONTENT CREATION
+             ------------------------------------------------- -->
+        <article id="service-creation" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-10 lg:p-12 reveal">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-200/80 font-semibold">
+                <span>Service 03</span>
+                <span class="w-8 h-[1px] bg-terracotta"></span>
+              </div>
+              <h3 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl">Social Media Content Creation</h3>
+              <div class="inline-flex items-baseline gap-2 px-4 py-1.5 rounded-xl bg-terracotta/15 border border-terracotta/40">
+                <span class="font-serif font-bold text-2xl sm:text-3xl text-terracotta-light">₱X,XXX</span>
+                <span class="text-xs text-blue-200/80">per package</span>
+              </div>
+              <p class="text-blue-50/90 text-sm sm:text-base font-medium">
+                Business that have strategy but need help creating content.
+              </p>
+              <ol class="space-y-2.5 text-sm text-blue-100/90 pt-1">
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">1.</span> Reel editing</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">2.</span> Carousel &amp; Post Design</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">3.</span> Captions &amp; CTA</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">4.</span> Content Repurposing</li>
+              </ol>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+              <!-- Carousel & Post Design Sample Grid -->
+              <div>
+                <h4 class="font-serif text-lg text-white mb-3">Carousel &amp; Post Design Samples</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="aspect-square rounded-xl bg-gradient-to-br from-[#6B1D1D] to-[#3A0C0C] border border-white/20 p-3 flex flex-col justify-between text-white shadow-lg">
+                    <span class="text-[10px] uppercase tracking-widest opacity-80">Carousel</span>
+                    <p class="font-serif text-lg leading-tight font-bold">4-Step How to Order</p>
+                  </div>
+                  <div class="aspect-square rounded-xl bg-gradient-to-br from-[#F7F2EA] to-[#E6D6C1] border border-white/20 p-3 flex flex-col justify-between text-[#5C1A1A] shadow-lg">
+                    <span class="text-[10px] uppercase tracking-widest font-bold">Menu</span>
+                    <p class="font-serif text-lg leading-tight font-bold">Signature Cake Lineup</p>
+                  </div>
+                  <div class="aspect-square rounded-xl bg-gradient-to-br from-[#8C2B20] to-[#4A120B] border border-white/20 p-3 flex flex-col justify-between text-white shadow-lg">
+                    <span class="text-[10px] uppercase tracking-widest opacity-80">Spotlight</span>
+                    <p class="font-serif text-lg leading-tight font-bold">Berry Meets Burnt Crust</p>
+                  </div>
+                  <div class="aspect-square rounded-xl bg-gradient-to-br from-[#B55422] to-[#5E260C] border border-white/20 p-3 flex flex-col justify-between text-white shadow-lg">
+                    <span class="text-[10px] uppercase tracking-widest opacity-80">Flavor</span>
+                    <p class="font-serif text-lg leading-tight font-bold">Lotus Biscoff Spiced Drizzle</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hashtag Suggestions + Captions Preview -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-4">
+                  <h5 class="font-serif text-terracotta font-bold text-sm mb-2">Trending Hashtag Suggestions</h5>
+                  <div class="flex flex-wrap gap-1.5 text-[11px] text-blue-100">
+                    <span class="px-2 py-0.5 rounded bg-white/10">#BurntBasqueCheesecake</span>
+                    <span class="px-2 py-0.5 rounded bg-white/10">#QCBakery</span>
+                    <span class="px-2 py-0.5 rounded bg-white/10">#ManilaFoodie</span>
+                    <span class="px-2 py-0.5 rounded bg-white/10">#DessertPH</span>
+                    <span class="px-2 py-0.5 rounded bg-white/10">#SmallBusinessPH</span>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-4">
+                  <h5 class="font-serif text-terracotta font-bold text-sm mb-2">Ready-to-Use Caption</h5>
+                  <p class="text-[11px] text-blue-100/90 leading-relaxed">
+                    “Crispy caramelized top. Melt-in-your-mouth center. Weekend slots are open — comment ‘MENU’ or tap the link in bio to reserve your box today!”
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- -------------------------------------------------
+             5.4 CONTENT WRITING & SCRIPTING
+             ------------------------------------------------- -->
+        <article id="service-writing" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-10 lg:p-12 reveal">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-200/80 font-semibold">
+                <span>Service 04</span>
+                <span class="w-8 h-[1px] bg-terracotta"></span>
+              </div>
+              <h3 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl">Content Writing &amp; Scripting</h3>
+              <div class="inline-flex items-baseline gap-2 px-4 py-1.5 rounded-xl bg-terracotta/15 border border-terracotta/40">
+                <span class="font-serif font-bold text-2xl sm:text-3xl text-terracotta-light">₱X,XXX</span>
+                <span class="text-xs text-blue-200/80">per batch</span>
+              </div>
+              <p class="text-blue-50/90 text-sm sm:text-base font-medium">
+                Creators and businesses that know what they want to say but struggle to put into words.
+              </p>
+              <ol class="space-y-2.5 text-sm text-blue-100/90 pt-1">
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">1.</span> Reels script</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">2.</span> Hook writing</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">3.</span> Carousel Copy</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">4.</span> Captions &amp; CTA</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">5.</span> CTA's &amp; Storytelling</li>
+              </ol>
+            </div>
+
+            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-5">
+                <h4 class="font-serif text-terracotta font-bold mb-2">Hooks Strategy &amp; Purpose</h4>
+                <p class="text-xs text-blue-100/85 leading-relaxed">Structured opening lines engineered to stop the scroll within 2 seconds and match audience pain points.</p>
+              </div>
+              <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-5">
+                <h4 class="font-serif text-terracotta font-bold mb-2">Reels Script Table</h4>
+                <p class="text-xs text-blue-100/85 leading-relaxed">Scene-by-scene breakdown: Timestamp, Visual Direction, Spoken Script, and On-Screen Text.</p>
+              </div>
+              <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-5">
+                <h4 class="font-serif text-terracotta font-bold mb-2">Ready-to-Post Captions</h4>
+                <p class="text-xs text-blue-100/85 leading-relaxed">Conversational copy paired with curiosity-driven CTAs and curated hashtag clusters.</p>
+              </div>
+              <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-5">
+                <h4 class="font-serif text-terracotta font-bold mb-2">Storytelling Funnel</h4>
+                <p class="text-xs text-blue-100/85 leading-relaxed">Clear progression from Attention &rarr; Relatable Tension &rarr; Proof &rarr; Direct Inquiry.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- -------------------------------------------------
+             5.5 SOCIAL MEDIA MANAGEMENT
+             ------------------------------------------------- -->
+        <article id="service-management" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-10 lg:p-12 reveal">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blue-200/80 font-semibold">
+                <span>Service 05</span>
+                <span class="w-8 h-[1px] bg-terracotta"></span>
+              </div>
+              <h3 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl">Social Media Management</h3>
+              <div class="inline-flex items-baseline gap-2 px-4 py-1.5 rounded-xl bg-terracotta/15 border border-terracotta/40">
+                <span class="font-serif font-bold text-2xl sm:text-3xl text-terracotta-light">₱X,XXX</span>
+                <span class="text-xs text-blue-200/80">monthly retainer</span>
+              </div>
+              <p class="text-blue-50/90 text-sm sm:text-base font-medium">
+                Manage the day-to-day content workflow for your business social media account.
+              </p>
+              <ol class="space-y-2.5 text-sm text-blue-100/90 pt-1">
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">1.</span> Content Calendar Management</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">2.</span> Scheduling and Publishing</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">3.</span> Caption writing</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">4.</span> Basic Community Management</li>
+                <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">5.</span> Monthly performance Report</li>
+              </ol>
+            </div>
+
+            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 items-stretch">
+              <!-- Integrated Feed Preview -->
+              <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-4 flex flex-col justify-between">
+                <h4 class="font-serif text-white text-base mb-3">Cohesive Feed Preview</h4>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="aspect-square rounded bg-[#78201E]"></div>
+                  <div class="aspect-square rounded bg-[#EADBC8]"></div>
+                  <div class="aspect-square rounded bg-[#A84A24]"></div>
+                  <div class="aspect-square rounded bg-[#521414]"></div>
+                  <div class="aspect-square rounded bg-[#C96C34]"></div>
+                  <div class="aspect-square rounded bg-[#F5EFE6]"></div>
+                </div>
+                <p class="text-[11px] text-blue-200/80 mt-3">Consistent color story, typography, and brand tone across every post.</p>
+              </div>
+              <!-- Publishing & Reporting -->
+              <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <h4 class="font-serif text-white text-base mb-2">Calendar &amp; Monthly Reporting</h4>
+                  <ul class="space-y-2 text-xs text-blue-100/90">
+                    <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Automated scheduling &amp; QA check</li>
+                    <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-terracotta"></span> Comment &amp; DM warm-up replies</li>
+                    <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-400"></span> Reach, saves &amp; inquiry tracking</li>
+                  </ul>
+                </div>
+                <button onclick="openModal('inquiryModal')" class="w-full py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-light text-white text-xs font-semibold uppercase tracking-wider transition">
+                  Request Management Proposal
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. WORK WITH ME / BOOKING CTA (#work-with-me)
+         ========================================================= -->
+    <section id="work-with-me" class="py-20 sm:py-28 border-t border-white/10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <div class="glass-card rounded-3xl p-10 sm:p-14 lg:p-16 space-y-8">
+          <h2 class="font-serif font-bold text-terracotta text-3xl sm:text-5xl leading-tight">
+            Answer Inquiry Form <br class="hidden sm:block" />and Schedule a Discovery Call
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100/85 max-w-xl mx-auto">
+            Ready to turn your quiet social pages into steady client inquiries? Fill out a quick inquiry or book a time that works for you.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <button onclick="openModal('inquiryModal')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-terracotta hover:bg-terracotta-light text-white font-semibold text-sm tracking-wide transition shadow-xl shadow-terracotta/30">
+              Click Here to Inquire
+            </button>
+            <button onclick="openModal('scheduleModal')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm tracking-wide transition">
+              Click Here to Schedule
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT SECTION & FOOTER (#contact)
+         ========================================================= -->
+    <footer id="contact" class="py-16 sm:py-20 border-t border-white/10 bg-[#050E26]/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+        <h2 class="font-serif font-bold text-terracotta text-3xl sm:text-4xl lg:text-5xl">
+          My Contact
+        </h2>
+
+        <div class="flex flex-col items-center gap-4 text-sm sm:text-base text-blue-50">
+          <a href="tel:+639662361674" class="inline-flex items-center gap-3 hover:text-terracotta transition">
+            <span class="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-terracotta">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </span>
+            +639 662 361 674
+          </a>
+
+          <a href="mailto:jerjerped13@gmail.com" class="inline-flex items-center gap-3 hover:text-terracotta transition">
+            <span class="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-terracotta">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </span>
+            jerjerped13@gmail.com
+          </a>
+
+          <div class="inline-flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-terracotta">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+            Quezon City, Philippines
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button onclick="openModal('inquiryModal')" class="px-10 py-3.5 rounded-full bg-white text-royal-950 hover:bg-terracotta hover:text-white font-bold text-sm tracking-wide transition shadow-lg">
+            Let’s Connect!
+          </button>
+        </div>
+
+        <p class="pt-8 border-t border-white/10 text-xs text-blue-200/70">
+          &copy; 2026 Noy Pedrosa. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MODALS (INQUIRY, SCHEDULE, CASE STUDY LIGHTBOX)
+       ========================================================= -->
+
+  <!-- Inquiry Form Modal -->
+  <div id="inquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-lg p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('inquiryModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+      <h3 class="font-serif font-bold text-terracotta text-2xl sm:text-3xl mb-1">Inquiry Form</h3>
+      <p class="text-xs sm:text-sm text-blue-200/85 mb-6">Tell me about your brand and goals. I’ll reply within 24 hours.</p>
+
+      <form id="inquiryForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-blue-100 mb-1.5">Full Name</label>
+          <input type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-blue-200/50 focus:outline-none focus:border-terracotta" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-blue-100 mb-1.5">Business / Brand</label>
+            <input type="text" required placeholder="Brand name" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-blue-200/50 focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-blue-100 mb-1.5">Email Address</label>
+            <input type="email" required placeholder="you@email.com" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-blue-200/50 focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-blue-100 mb-1.5">Service Needed</label>
+          <select required class="w-full px-4 py-2.5 rounded-xl bg-[#0B1D48] border border-white/20 text-white focus:outline-none focus:border-terracotta">
+            <option value="Social Media Audit">Social Media Audit</option>
+            <option value="Content Strategy & Planning">Content Strategy &amp; Planning</option>
+            <option value="Social Media Content Creation">Social Media Content Creation</option>
+            <option value="Content Writing & Scripting">Content Writing &amp; Scripting</option>
+            <option value="Social Media Management">Social Media Management</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-blue-100 mb-1.5">Message / Goals</label>
+          <textarea rows="3" required placeholder="What would you like to improve on your social media?" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-blue-200/50 focus:outline-none focus:border-terracotta"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-light text-white font-semibold text-sm tracking-wide transition">
+          Send Inquiry
+        </button>
+      </form>
+
+      <div id="inquirySuccess" class="hidden text-center py-8 space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 flex items-center justify-center text-2xl">✓</div>
+        <h4 class="font-serif text-2xl text-white">Inquiry Received!</h4>
+        <p class="text-sm text-blue-100/90">Thank you for reaching out. Noy will get back to you shortly at the email you provided.</p>
+        <button onclick="closeModal('inquiryModal')" class="mt-2 px-6 py-2 rounded-full bg-terracotta text-white text-xs font-semibold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schedule Discovery Call Modal -->
+  <div id="scheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-md p-6 sm:p-8 relative text-center space-y-5">
+      <button onclick="closeModal('scheduleModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+      <h3 class="font-serif font-bold text-terracotta text-2xl sm:text-3xl">Schedule a Discovery Call</h3>
+      <p class="text-sm text-blue-100/85">
+        Pick a quick 20-minute call to discuss your brand’s social media goals, content direction, and best package.
+      </p>
+      <div class="rounded-2xl bg-[#071330]/80 border border-white/15 p-4 text-left space-y-2 text-xs text-blue-100">
+        <p><strong class="text-terracotta">Availability:</strong> Mon – Sat, 9:00 AM – 6:00 PM PHT</p>
+        <p><strong class="text-terracotta">Call Type:</strong> Google Meet / Zoom (Free)</p>
+        <p><strong class="text-terracotta">Direct Email:</strong> jerjerped13@gmail.com</p>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <a href="mailto:jerjerped13@gmail.com?subject=Discovery%20Call%20Request%20%E2%80%94%20Noy%20Pedrosa" class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-light text-white font-semibold text-sm transition">
+          Confirm via Email
+        </a>
+        <a href="tel:+639662361674" class="w-full py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
+          Call +639 662 361 674
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Study Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('lightboxModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+      <div id="lightboxContent" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIONS
+       ========================================================= -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Modal Controls
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal when clicking backdrop
+    ['inquiryModal', 'scheduleModal', 'lightboxModal'].forEach(id => {
+      const modal = document.getElementById(id);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(id);
+      });
+    });
+
+    // Inquiry Form Submission
+    const inquiryForm = document.getElementById('inquiryForm');
+    const inquirySuccess = document.getElementById('inquirySuccess');
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      inquiryForm.classList.add('hidden');
+      inquirySuccess.classList.remove('hidden');
+    });
+
+    // Case Study Lightbox Data
+    const lightboxData = {
+      'audit-bakery': {
+        title: 'Social Media Audit — Cheesecake Bakery',
+        body: `
+          <p class="text-sm text-blue-100/90">Full bio rewrite using the 4-Line Bio Framework, Name Field SEO optimization, and visual grid direction.</p>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-1">
+              <p class="font-bold text-terracotta">Name Field (SEO Strength)</p>
+              <p>Burnt Basque Cheesecake | Quezon City</p>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-1">
+              <p class="font-bold text-terracotta">4-Line Bio Formula</p>
+              <p>Core Value &rarr; Signature Flavor &rarr; Authority/Proof &rarr; Direct DM Order CTA</p>
+            </div>
+          </div>
+          <p class="text-xs text-blue-200/80">Bonus Quick-Wins: Unified highlight covers, pinned "How to Order" carousel, and warm editorial photography filter.</p>
+        `
+      },
+      'audit-fitness': {
+        title: 'Social Media Audit — Basketball & Athletic Coach',
+        body: `
+          <p class="text-sm text-blue-100/90">Positioned the profile for high-trust parent &amp; athlete inquiries through crisp authority proof and a frictionless CTA.</p>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-4 text-xs space-y-2">
+            <p><strong class="text-terracotta">Line 1:</strong> Helping hoopers level up IQ, handles &amp; scoring</p>
+            <p><strong class="text-terracotta">Line 2:</strong> 1-on-1 &amp; Group Skill + Basketball Strength Training</p>
+            <p><strong class="text-terracotta">Line 3:</strong> Certified Coach • Youth to Collegiate | Pasig, PH</p>
+            <p><strong class="text-terracotta">Line 4:</strong> DM “TEAM” to start your 1-on-1 or group training slots</p>
+          </div>
+        `
+      },
+      'strategy-topics': {
+        title: 'Sample of 20 Topics & Ideas',
+        body: `<p class="text-sm text-blue-100/90">A structured content bank organized by Content Pillars (Education, Trust, Behind-the-Scenes, Conversions) so you never run out of ideas.</p>`
+      },
+      'strategy-calendar': {
+        title: 'Sample of Monthly Content Calendar',
+        body: `<p class="text-sm text-blue-100/90">Complete posting schedule mapping dates, formats (Reels, Carousels, Stories), funnel stage, hooks, and CTA links.</p>`
+      },
+      'strategy-hooks': {
+        title: 'Sample of High-Converting Hooks',
+        body: `<p class="text-sm text-blue-100/90">Multiple hook variations per topic covering curiosity, craving, objection-handling, and urgency angles.</p>`
+      },
+      'strategy-guide': {
+        title: 'Sample of Client Shooting Guide',
+        body: `<p class="text-sm text-blue-100/90">Easy-to-follow shot list with exact camera angles, lighting tips, and clip durations so remote clients can film effortlessly.</p>`
+      }
+    };
+
+    function openLightbox(key) {
+      const data = lightboxData[key];
+      if (!data) return;
+      document.getElementById('lightboxContent').innerHTML = `
+        <h3 class="font-serif font-bold text-terracotta text-2xl pr-8">${data.title}</h3>
+        ${data.body}
+      `;
+      openModal('lightboxModal');
+    }
+
+    // Scroll Reveal Animations (IntersectionObserver)
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Active Navigation Highlight on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 130;
+        if (window.scrollY >= top) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
